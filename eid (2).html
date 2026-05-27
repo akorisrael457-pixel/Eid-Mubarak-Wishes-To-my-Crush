@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Eid Mubarak 🌙</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --gold-pale: #FDF6E3;
+    --emerald: #1B6B4A;
+    --emerald-light: #2E9E6B;
+    --emerald-pale: #E8F5EE;
+    --cream: #FEFBF3;
+    --text-dark: #2C2017;
+    --text-mid: #5A4A30;
+    --text-muted: #9A8A70;
+  }
+
+  html, body {
+    min-height: 100vh;
+    background: var(--cream);
+    font-family: 'Lato', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Starfield */
+  .stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0;
+    animation: twinkle var(--dur) ease-in-out infinite var(--delay);
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 0.7; transform: scale(1); }
+  }
+
+  /* Lanterns */
+  .lantern-row {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    padding-top: 28px;
+    animation: sway 4s ease-in-out infinite;
+    transform-origin: top center;
+  }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+  }
+
+  .lantern {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .lantern-string {
+    width: 1.5px;
+    height: 30px;
+    background: linear-gradient(to bottom, #8B7340, var(--gold));
+  }
+
+  .lantern-body {
+    width: 26px;
+    height: 36px;
+    background: linear-gradient(135deg, #D4A017, #F0C040, #B8860B);
+    border-radius: 4px 4px 6px 6px;
+    position: relative;
+    box-shadow: 0 0 12px 4px rgba(240, 192, 64, 0.35);
+    border: 1px solid #8B6914;
+  }
+
+  .lantern-body::before {
+    content: '';
+    position: absolute;
+    top: 4px; left: 4px; right: 4px; bottom: 4px;
+    background: rgba(255, 240, 180, 0.4);
+    border-radius: 2px;
+  }
+
+  .lantern-cap {
+    width: 30px;
+    height: 6px;
+    background: linear-gradient(to bottom, #8B6914, #C9A84C);
+    border-radius: 3px 3px 0 0;
+  }
+
+  .lantern-tassel {
+    display: flex;
+    gap: 3px;
+    margin-top: 2px;
+  }
+
+  .lantern-tassel span {
+    width: 1.5px;
+    height: 10px;
+    background: var(--gold);
+    border-radius: 1px;
+  }
+
+  /* Page wrapper */
+  .page {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Crescent + moon scene */
+  .moon-scene {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0 0;
+  }
+
+  .crescent-wrap {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: floatMoon 5s ease-in-out infinite;
+  }
+
+  @keyframes floatMoon {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .crescent-wrap svg {
+    filter: drop-shadow(0 0 10px rgba(201, 168, 76, 0.5));
+  }
+
+  /* Arabic greeting */
+  .arabic-text {
+    font-family: 'Amiri', serif;
+    font-size: 28px;
+    color: var(--emerald);
+    text-align: center;
+    margin-top: 6px;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+  }
+
+  /* Main card */
+  .card {
+    background: white;
+    border-radius: 28px;
+    margin: 18px 18px 0;
+    padding: 28px 24px 24px;
+    border: 1px solid rgba(201, 168, 76, 0.25);
+    box-shadow: 0 4px 30px rgba(27, 107, 74, 0.07);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--emerald-light), var(--gold));
+  }
+
+  /* Corner ornament */
+  .ornament {
+    position: absolute;
+    font-size: 22px;
+    opacity: 0.12;
+    color: var(--gold);
+    font-family: 'Amiri', serif;
+  }
+  .ornament.tl { top: 12px; left: 14px; }
+  .ornament.tr { top: 12px; right: 14px; }
+  .ornament.bl { bottom: 12px; left: 14px; }
+  .ornament.br { bottom: 12px; right: 14px; }
+
+  .card h1 {
+    font-family: 'Amiri', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--emerald);
+    text-align: center;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+
+  .card .subtitle {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-light), transparent);
+  }
+
+  .divider-icon {
+    font-size: 14px;
+    color: var(--gold);
+  }
+
+  .message {
+    font-size: 15.5px;
+    color: var(--text-mid);
+    line-height: 1.78;
+    text-align: center;
+  }
+
+  .message .name-highlight {
+    color: var(--emerald);
+    font-weight: 700;
+    font-style: italic;
+    font-family: 'Amiri', serif;
+    font-size: 17px;
+  }
+
+  /* Photo ask card */
+  .photo-card {
+    background: linear-gradient(145deg, #FFFDF5, var(--emerald-pale));
+    border-radius: 24px;
+    margin: 16px 18px 0;
+    padding: 24px 22px;
+    border: 1px solid rgba(46, 158, 107, 0.2);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .photo-card::after {
+    content: '✦';
+    position: absolute;
+    right: 16px;
+    top: 14px;
+    font-size: 20px;
+    color: var(--gold);
+    opacity: 0.3;
+  }
+
+  .photo-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+    display: block;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  .photo-ask {
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .photo-ask strong {
+    color: var(--emerald);
+    font-weight: 700;
+  }
+
+  /* Buttons */
+  .btn-yes {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--emerald), var(--emerald-light));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Lato', sans-serif;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(27, 107, 74, 0.3);
+    transition: all 0.2s;
+    margin-bottom: 10px;
+  }
+
+  .btn-yes:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 10px rgba(27, 107, 74, 0.2);
+  }
+
+  .btn-no {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid rgba(154, 138, 112, 0.3);
+    border-radius: 50px;
+    font-size: 13px;
+    font-family: 'Lato', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* No button dodge */
+  .btn-no:hover, .btn-no:focus {
+    color: transparent;
+    border-color: transparent;
+    cursor: not-allowed;
+  }
+
+  .btn-no::after {
+    content: attr(data-alt);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .btn-no:hover::after, .btn-no:focus::after {
+    opacity: 1;
+  }
+
+  /* Success state */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 16px 0 8px;
+  }
+
+  .success-msg .big-check {
+    font-size: 44px;
+    margin-bottom: 10px;
+    display: block;
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .success-msg p {
+    font-size: 15px;
+    color: var(--emerald);
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+
+  .success-msg span {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 24px 20px 36px;
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .footer strong {
+    color: var(--gold);
+  }
+
+  /* Pattern overlay behind card */
+  .geo-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    opacity: 0.025;
+    background-image:
+      repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%),
+      repeating-linear-gradient(-45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+    background-size: 30px 30px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* No-shake animation for "no" button area */
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+
+  .shaking {
+    animation: shake 0.4s ease;
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: fixed;
+    font-size: 16px;
+    pointer-events: none;
+    z-index: 999;
+    animation: riseUp 2s ease-out forwards;
+  }
+
+  @keyframes riseUp {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-200px) scale(0.5); }
+  }
+</style>
+</head>
+<body>
+
+<div class="geo-bg"></div>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<div class="page">
+
+  <!-- Lanterns -->
+  <div class="lantern-row">
+    <div class="lantern">
+      <div class="lantern-cap"></div>
+      <div class="lantern-body"></div>
+      <div class="lantern-tassel"><span></span><span></span><span></span></div>
+    </div>
+    <div class="lantern">
+      <div class="lantern-cap"></div>
+      <div class="lantern-body" style="background: linear-gradient(135deg, #2E9E6B, #1B6B4A, #5ABEA0); box-shadow: 0 0 12px 4px rgba(46,158,107,0.3); border-color: #1B6B4A;"></div>
+      <div class="lantern-tassel"><span></span><span></span><span></span></div>
+    </div>
+    <div class="lantern">
+      <div class="lantern-cap"></div>
+      <div class="lantern-body"></div>
+      <div class="lantern-tassel"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <!-- Moon + Arabic -->
+  <div class="moon-scene">
+    <div class="crescent-wrap">
+      <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Glow circle -->
+        <circle cx="40" cy="40" r="30" fill="rgba(201,168,76,0.08)"/>
+        <!-- Full circle -->
+        <circle cx="42" cy="40" r="24" fill="#C9A84C"/>
+        <!-- Bite circle (creates crescent) -->
+        <circle cx="52" cy="35" r="20" fill="#FEFBF3"/>
+        <!-- Stars near moon -->
+        <polygon points="62,18 63.2,21.6 67,21.6 64,23.8 65.2,27.4 62,25.2 58.8,27.4 60,23.8 57,21.6 60.8,21.6" fill="#C9A84C" opacity="0.9"/>
+        <circle cx="24" cy="22" r="2.5" fill="#C9A84C" opacity="0.6"/>
+        <circle cx="18" cy="38" r="1.8" fill="#C9A84C" opacity="0.4"/>
+        <circle cx="70" cy="48" r="1.5" fill="#C9A84C" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="arabic-text">عيد مبارك</div>
+  </div>
+
+  <!-- Main message card -->
+  <div class="card">
+    <div class="ornament tl">✦</div>
+    <div class="ornament tr">✦</div>
+    <div class="ornament bl">✦</div>
+    <div class="ornament br">✦</div>
+
+    <h1>Eid Mubarak 🌙</h1>
+    <p class="subtitle">Umaimah Oyiza</p>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-icon">❖</div>
+      <div class="divider-line"></div>
+    </div>
+
+    <p class="message">
+      <span class="name-highlight">Umaimah</span>, wishing you a blessed Eid filled with joy, peace, and all the warmth this beautiful day brings.
+      May Allah accept your prayers & sacrifices, and shower you and your family with His endless blessings. 🌿
+      <br><br>
+      Taqabbalallahu minna wa minkum. 🤍
+    </p>
+  </div>
+
+  <!-- Photo ask card -->
+  <div class="photo-card" id="photo-section">
+    <span class="photo-icon">📸</span>
+
+    <p class="photo-ask">
+      You know I built this especially for you 🙂<br><br>
+      Now <strong>one small favour</strong> — can I see what Eid looks like on you today?<br>
+      Your fits & celebrations belong in my gallery. 😄✨
+    </p>
+
+    <button class="btn-yes" onclick="yesClicked()">
+      💌 Of course!
+    </button>
+
+    <button class="btn-no"
+      id="noBtn"
+      data-alt="Nope, not happening 😅"
+      onclick="noCantDo(event)"
+      ontouchstart="noCantDo(event)">
+      Maybe not…
+    </button>
+
+    <div class="success-msg" id="successMsg">
+      <span class="big-check">🎉</span>
+      <p>You're the best, genuinely!</p>
+      <span>Now send them over — inbox is open 📩</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    Made with <strong>♥</strong> &amp; a little code &nbsp;·&nbsp; Eid 2026
+  </div>
+
+</div>
+
+<script>
+  // Generate stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 50; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 3 + 1;
+    s.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      top: ${Math.random() * 100}%;
+      left: ${Math.random() * 100}%;
+      --dur: ${2 + Math.random() * 4}s;
+      --delay: ${Math.random() * 5}s;
+    `;
+    starsEl.appendChild(s);
+  }
+
+  // No-button alternatives — rotates through gentle rebuffs
+  const noPhrases = [
+    "Aww come on 🥺",
+    "You sure? Just one? 👀",
+    "Pretty please? 🤲",
+    "This button doesn't work btw 😅",
+    "I coded this for you tho…",
+    "Final answer? Really? 😏",
+    "That's a no? My heart hurts 💔",
+    "Okay okay… but also yes 😄"
+  ];
+
+  let noCount = 0;
+  const noBtn = document.getElementById('noBtn');
+
+  function noCantDo(e) {
+    e.preventDefault();
+    noBtn.textContent = noPhrases[noCount % noPhrases.length];
+    noCount++;
+    noBtn.classList.remove('shaking');
+    void noBtn.offsetWidth;
+    noBtn.classList.add('shaking');
+
+    // Drift button slightly each time
+    const randX = (Math.random() - 0.5) * 30;
+    const randY = (Math.random() - 0.5) * 14;
+    noBtn.style.transform = `translate(${randX}px, ${randY}px)`;
+
+    setTimeout(() => {
+      noBtn.style.transform = 'translate(0,0)';
+    }, 600);
+  }
+
+  function yesClicked() {
+    const section = document.getElementById('photo-section');
+    const success = document.getElementById('successMsg');
+    
+    // Hide buttons
+    document.querySelector('.btn-yes').style.display = 'none';
+    document.querySelector('.btn-no').style.display = 'none';
+    document.querySelector('.photo-ask').style.display = 'none';
+    document.querySelector('.photo-icon').textContent = '';
+
+    success.style.display = 'block';
+
+    // Float hearts
+    for (let i = 0; i < 8; i++) {
+      setTimeout(() => spawnHeart(), i * 180);
+    }
+  }
+
+  function spawnHeart() {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = ['💚', '🌙', '✨', '💛', '🤍'][Math.floor(Math.random() * 5)];
+    h.style.left = (20 + Math.random() * 60) + 'vw';
+    h.style.bottom = '120px';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 2100);
+  }
+</script>
+
+</body>
+</html>
